@@ -77,34 +77,13 @@ The development will be using the Arduino&copy; framework, this means that the m
 - Turn on valve: turning on of the valves are mutually exclusive meaning that only **one** can be on at the time.
   - some conditions need to occurs to do it as described in the diagram. **NOTE:** In this flow the PIR must be in _Activation mode_.
 
-```mermaid
-stateDiagram-v2
 
-  state TurnValveOnFlow {
-    [*] --> IsRaining
-    IsRaining --> DoNotTurnValve : yes
-    IsRaining --> IsPIRActive : no
-    IsPIRActive --> DoNotTurnValve: yes
-    IsPIRActive --> HumidityHigh : no
-    HumidityHigh --> IsAnyValveOn : no
-    HumidityHigh --> DoNotTurnValve : yes
-    IsAnyValveOn --> DoNotTurnValve: yes
-    IsAnyValveOn --> TurnValveOn : no
-    
-  }
-```
+[[./images/Turn_on_valve_flow.png]]
+
 since it consider to maintain the AC power source for the valve in save mode, it means that should be disconnected, one relay is used to control it, therefore before turning a valve on, it is required to turn the AC source on before.
 
-```mermaid
-stateDiagram-v2
-  state TurnValveOn {
-    "Turn_On_AC_Relay" --> "Turn_On_Irrigation_Valve"
-  }
+[Turn On and Off Valves](./images/valves.png)
 
-  state TurnValveOff {
-    Turn_Off_Irrigation_Valve --> Turn_Off_AC_Relay
-  }
-```
 
 - RTC update, as mentioned before this module is been used as a backup source of date and time when no internet connection is detected or have no access to the NTP server,
 
