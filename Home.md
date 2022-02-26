@@ -77,26 +77,13 @@ The development will be using the Arduino&copy; framework, this means that the m
 - Turn on valve: turning on of the valves are mutually exclusive meaning that only **one** can be on at the time.
   - some conditions need to occurs to do it as described in the diagram. **NOTE:** In this flow the PIR must be in _Activation mode_.
 
-
-[[./images/Turn_on_valve_flow.png]]
+![Turn on valve flow](https://github.com/klicGdl/IrrigationSystem/blob/master/images/Turn_on_valve_flow.png)
 
 since it consider to maintain the AC power source for the valve in save mode, it means that should be disconnected, one relay is used to control it, therefore before turning a valve on, it is required to turn the AC source on before.
 
-[Turn On and Off Valves](./images/valves.png)
+![Turn On and Off Valves](https://github.com/klicGdl/IrrigationSystem/blob/master/images/valves.png)
 
 
 - RTC update, as mentioned before this module is been used as a backup source of date and time when no internet connection is detected or have no access to the NTP server,
 
-```mermaid
-stateDiagram-v2
-
-  state ReadTime {
-    [*] --> IsWifiOn
-    IsWifiOn --> GetFromNTPServer : yes
-    IsWifiOn --> GetFromRTC : no
-    GetFromNTPServer --> UpdateRTC
-    UpdateRTC --> UseTimeDate
-    GetFromRTC --> UseTimeDate
-    
-  }
-```
+![Real time clock](https://github.com/klicGdl/IrrigationSystem/blob/master/images/rtc.png)
