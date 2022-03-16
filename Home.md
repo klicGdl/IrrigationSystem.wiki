@@ -87,3 +87,18 @@ since it consider to maintain the AC power source for the valve in save mode, it
 - RTC update, as mentioned before this module is been used as a backup source of date and time when no internet connection is detected or have no access to the NTP server,
 
 ![Real time clock](https://github.com/klicGdl/IrrigationSystem/blob/master/images/rtc.png)
+
+## Menu
+
+When in operation mode, the display will show:
+- Date and time
+- If a valve is on (specify which valve)
+
+Moving from operation mode to configuration mode the "enter' button must be pressed
+
+In this mode there should be possible to:
+- Turn off all the system and turning back on.
+- Configure per each valve: date, time and time to remain active
+- Configure the PIR to activation or deactivation mode and associate it to a one valve
+
+It must be a way to return to operation mode
